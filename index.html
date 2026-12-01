@@ -190,6 +190,8 @@ td input, td select { font-size: 13px; padding: 5px 7px; }
 td .co { font-weight: 700; }
 td .sub { color: var(--muted); font-size: 13px; }
 
+.mast .btn.ghost { color: var(--accent-ink); border-color: var(--accent-ink); }
+#st-refresh-wrap { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 footer .wrap { padding-block: 0 32px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
 footer p { margin: 0; max-width: 80ch; }
 
@@ -211,7 +213,7 @@ footer p { margin: 0; max-width: 80ch; }
     <div class="eyebrow">For University of Utah business students</div>
     <h1>Utah Business Internship Base</h1>
     <p class="lede">Every business internship path we could find for U of U students. Build your resume once, then use each listing's Apply kit to get a tailored resume and cover letter, open the application, and log it in one step.</p>
-    <div class="stats"><span><b id="st-total">–</b> opportunities</span><span><b id="st-seen">–</b> with a recent posting seen</span><span id="st-mine-wrap" hidden><b id="st-mine">0</b> you've applied to</span></div>
+    <div class="stats"><span><b id="st-total">–</b> opportunities</span><span><b id="st-seen">–</b> with a recent posting seen</span><span id="st-mine-wrap" hidden><b id="st-mine">0</b> you've applied to</span><span id="st-refresh-wrap" hidden><span id="st-refresh" role="status"></span><button class="btn ghost small" id="refreshBtn" type="button" hidden>Start today's refresh</button></span></div>
     <nav class="tabs" aria-label="Sections">
       <a href="#browse" data-view="browse">Internships</a>
       <a href="#resume" data-view="resume">My resume</a>
@@ -1280,6 +1282,63 @@ $("csvBtn").onclick = () => {
 
 function renderAll() { renderList(); if (!$("v-applications").hidden) renderApps(); }
 
+/* ---------- daily listings refresh, started by the owner's first visit each day ---------- */
+const REFRESH_TRIGGER = "trig_01P1vGpLqQ9RxHxC6LgLk6Dk";
+const REFRESH_SERVER = "Claude Code Remote";
+const utahToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Denver" });
+const refresh = { meta: null, note: "", button: false, mcp: null, ref: null };
+function renderRefresh() {
+  const m = refresh.meta || {}, day = utahToday();
+  let text = m.lastRefreshedOn ? `Listings refreshed ${fmtDate(m.lastRefreshedOn)}` : "";
+  if (m.lastStartedOn === day && m.lastRefreshedOn !== day) text = "Today's listings refresh is running";
+  if (refresh.note) text = refresh.note;
+  $("st-refresh").textContent = text;
+  $("refreshBtn").hidden = !refresh.button;
+  $("st-refresh-wrap").hidden = !text && !refresh.button;
+}
+async function fireRefresh() {
+  const day = utahToday();
+  const snap = await refresh.ref.get().catch(() => null);
+  const prev = snap?.exists ? snap.data() : {};
+  if (prev.lastStartedOn === day) { refresh.note = ""; refresh.button = false; renderRefresh(); return; }
+  refresh.button = false; refresh.note = "Starting today's listings refresh…"; renderRefresh();
+  const record = extra => refresh.ref.set({ ...prev, lastStartedOn: day, startedAt: new Date().toISOString(), ...extra }).catch(() => {});
+  try {
+    await refresh.mcp.callTool(REFRESH_SERVER, "fire_trigger", { trigger_id: REFRESH_TRIGGER, text: `Started from the app on ${day}.` });
+    await record({ uncertain: false }); refresh.note = "";
+  } catch (e) {
+    const code = e?.code;
+    if ((code === "server_unavailable" || code === "upstream_error") && !e?.retryable) {
+      // The routine may have started; record it so a reload doesn't start a second run.
+      await record({ uncertain: true }); refresh.note = "Today's refresh may not have started. Check Routines on claude.ai.";
+    } else if (code === "tool_error") {
+      refresh.note = "Couldn't start today's refresh: the routine may have been deleted or paused.";
+    } else if (code === "needs_reauth" || code === "server_not_connected") {
+      refresh.note = "To refresh listings automatically, connect Claude Code Remote in claude.ai Settings → Connectors.";
+    } else if (code === "blocked_by_policy") {
+      refresh.note = "Your organization doesn't allow this page to start the listings refresh.";
+    } else {
+      refresh.note = "Today's listings refresh needs your OK."; refresh.button = true;
+    }
+  }
+  renderRefresh();
+}
+$("refreshBtn").onclick = () => fireRefresh();
+async function autoRefresh(db, user, uid) {
+  refresh.ref = db.doc("meta/refresh");
+  refresh.ref.onSnapshot(s => { refresh.meta = s.exists ? s.data() : null; renderRefresh(); }, () => {});
+  if (!(await user?.isOwner?.())) return;
+  refresh.mcp = await window.claude?.use?.("mcp");
+  if (!refresh.mcp) return;
+  const day = utahToday();
+  const first = await refresh.ref.get().catch(() => null);
+  if (first?.exists && first.data().lastStartedOn === day) return;
+  // One tab wins the day's run.
+  const lease = await refresh.ref.acquire({ holder: uid || ("tab-" + Math.random().toString(36).slice(2)), ttlMs: 120000 }).catch(() => null);
+  if (!lease?.acquired) return;
+  await fireRefresh();
+}
+
 /* ---------- boot ---------- */
 route(); renderList();
 (async () => {
@@ -1314,6 +1373,7 @@ route(); renderList();
     } catch {}
   }
   renderAll(); route();
+  autoRefresh(db, user, uid).catch(() => {});
 })();
 </script>
 

@@ -34,13 +34,19 @@ How these show up on the page:
 
 ## Keeping listings fresh
 
-To refresh the listings, update `data/opportunities.json`:
+The listings refresh **once a day, the first time the app's owner opens it on claude.ai** (Utah time). No visit means no refresh that day.
 
-1. Re-verify each listing.
-2. Update `lastVerified`, `status` and `deadline`.
-3. Add new openings.
-4. Mark expired ones `closed`.
+How a refresh runs:
 
-Then sync the changes to the artifact's database.
+1. The page starts the "Refresh internship listings (on app open)" routine through the Claude Code Remote connector. The page records the start under `meta/refresh` in the artifact's database, so a reload doesn't start a second run.
+2. The routine re-checks the 15 listings that have gone longest without a check, using web searches. It updates `lastVerified`, `status` and `deadline`, marks expired listings `closed`, and adds up to 5 new openings that have a real posting.
+3. It commits the changes to `data/opportunities.json` on `main`, then syncs them to the artifact's database.
+
+Things to know:
+
+- Visits from other people don't start a refresh, because the routine belongs to the owner's account.
+- The first automatic run asks the owner to allow the connector.
+- If you allow it but the run doesn't start, a "Start today's refresh" button appears in the page header.
+- To refresh by hand instead, run the routine from Routines on claude.ai, or edit `data/opportunities.json` yourself.
 
 Independent student project, not affiliated with or endorsed by the University of Utah.
