@@ -1,0 +1,1320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Utah Business Internship Base</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a recruiting-board index. Crimson masthead with tabs, sticky filter bar, dense opportunity rows; resume builder is a two-column editor + paper preview. */
+:root {
+  --bg: #faf7f7;
+  --surface: #ffffff;
+  --fg: #1f1a1b;
+  --muted: #6b5f61;
+  --line: #e7dfe0;
+  --accent: #be0000;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe9e9;
+  --good: #1d7a45;
+  --good-soft: #e3f3e9;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d9;
+  --paper: #ffffff;
+  --paper-ink: #1a1a1a;
+  --scrim: rgba(20, 12, 13, .55);
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161213; --surface: #201b1c; --fg: #f2ecec; --muted: #b3a6a8; --line: #362e30;
+    --accent: #e0403f; --accent-ink: #ffffff; --accent-soft: #3a1e1f;
+    --good: #6fd29a; --good-soft: #1b3326; --warn: #f0c46a; --warn-soft: #3a2f17;
+    --paper: #f7f4f4; --paper-ink: #1a1a1a; --scrim: rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161213; --surface: #201b1c; --fg: #f2ecec; --muted: #b3a6a8; --line: #362e30;
+  --accent: #e0403f; --accent-ink: #ffffff; --accent-soft: #3a1e1f;
+  --good: #6fd29a; --good-soft: #1b3326; --warn: #f0c46a; --warn-soft: #3a2f17;
+  --paper: #f7f4f4; --paper-ink: #1a1a1a; --scrim: rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.mast { background: var(--accent); color: var(--accent-ink); }
+header.mast .wrap { padding-block: 26px 0; display: grid; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 6vw, 54px); line-height: .95; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+.lede { margin: 0; max-width: 62ch; opacity: .92; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.stats b { font-size: 18px; }
+nav.tabs { display: flex; gap: 4px; margin-top: 14px; overflow-x: auto; }
+nav.tabs a { color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 8px 8px 0 0; opacity: .85; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { background: var(--bg); color: var(--fg); opacity: 1; }
+
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--accent); }
+.filters .wrap { padding-block: 12px; display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+input[type=search], select, input[type=text], input[type=url], input[type=email], input[type=tel], input[type=date], textarea {
+  font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; width: 100%;
+}
+.row > input[type=search] { flex: 1 1 240px; width: auto; }
+.row > select { flex: 0 1 auto; width: auto; }
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+label.toggle { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer; }
+label.toggle input { width: auto; }
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+
+main .wrap { padding-block: 18px 40px; display: grid; gap: 10px; }
+.opp { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 16px; }
+.opp h2 { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.05; letter-spacing: .01em; }
+.prog { font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.meta span b { color: var(--fg); font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--fg); }
+.pill { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.pill.seen, .pill.s-offer { background: var(--good-soft); color: var(--good); }
+.pill.check, .pill.s-due { background: var(--warn-soft); color: var(--warn); }
+.pill.s-applied, .pill.s-interviewing, .pill.s-saved { background: var(--accent-soft); color: var(--fg); }
+.pill.s-pass { background: var(--line); color: var(--muted); }
+.notes { margin: 0; max-width: 75ch; font-size: 14px; }
+.side { display: grid; gap: 8px; justify-items: end; align-content: start; }
+.links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.del { font: inherit; font-size: 12px; background: none; border: none; color: var(--muted); cursor: pointer; text-decoration: underline; margin-left: auto; }
+.empty, .notice { padding: 28px 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); text-align: center; }
+.btn { font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.small { font-size: 13px; padding: 5px 10px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.msg { font-size: 13px; color: var(--muted); }
+
+details.add { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+details.add summary { cursor: pointer; font-weight: 700; }
+.formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.formgrid label, .field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.full { grid-column: 1 / -1; }
+
+/* Resume builder */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; }
+.panel h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+.panel h4 { margin: 0; font-size: 13px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+.drop { border: 2px dashed var(--line); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); display: grid; gap: 8px; justify-items: center; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.entry { border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 8px; }
+.entry .row { justify-content: space-between; }
+.paperwrap { position: sticky; top: 16px; display: grid; gap: 10px; }
+.paper { background: var(--paper); color: var(--paper-ink); border: 1px solid var(--line); border-radius: 4px; padding: 28px 30px; font-family: Georgia, "Times New Roman", serif; font-size: 12px; line-height: 1.35; box-shadow: 0 1px 3px rgba(0,0,0,.08); min-height: 420px; overflow-wrap: anywhere; }
+.paper .nm { font-size: 22px; font-weight: 700; text-align: center; letter-spacing: .02em; }
+.paper .ct { text-align: center; font-size: 11px; margin-bottom: 8px; }
+.paper .sec { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #1a1a1a; margin: 10px 0 4px; }
+.paper .ln { display: flex; justify-content: space-between; gap: 8px; }
+.paper ul { margin: 2px 0 6px 16px; padding: 0; }
+.paper .ph { color: #8a8a8a; font-style: italic; }
+
+/* Guided builder */
+ol.stepper { display: flex; gap: 2px; list-style: none; padding: 0; margin: 0; overflow-x: auto; }
+ol.stepper button { font: inherit; font-size: 13px; border: none; background: none; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); white-space: nowrap; cursor: pointer; }
+ol.stepper button[aria-current="step"] { color: var(--fg); border-color: var(--accent); font-weight: 700; }
+ol.stepper button.done::before { content: "✓ "; color: var(--good); }
+.stepbody { display: grid; gap: 12px; }
+.stephead { display: grid; gap: 2px; }
+.stephead .msg { font-size: 14px; }
+.tip { background: var(--accent-soft); border-radius: 6px; padding: 10px 12px; font-size: 14px; display: grid; gap: 4px; }
+.tip .ex { font-family: Georgia, "Times New Roman", serif; font-size: 13px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.brow { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.brow .x { font: inherit; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; width: 34px; height: 36px; cursor: pointer; }
+.bcheck { font-size: 12px; color: var(--muted); display: flex; gap: 4px 12px; flex-wrap: wrap; grid-column: 1 / -1; }
+.bcheck .ok { color: var(--good); } .bcheck .bad { color: var(--warn); }
+.bullets { display: grid; gap: 10px; }
+.minichips { display: flex; flex-wrap: wrap; gap: 5px; }
+.minichips button { font: inherit; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--line); background: none; color: var(--muted); cursor: pointer; }
+.minichips button:hover { border-color: var(--accent); color: var(--fg); }
+ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+ul.checks li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+ul.checks .fix { font: inherit; font-size: 12px; background: none; border: none; color: var(--accent); text-decoration: underline; cursor: pointer; padding: 0; }
+.navrow { justify-content: space-between; }
+.navrow .msg { flex: 1; text-align: center; }
+.paper .it { font-style: italic; }
+.paper .sk b { font-weight: 700; }
+@media (max-width: 500px) {
+  .brow { grid-template-columns: minmax(0, 1fr) auto; }
+  .brow .rest { grid-column: 1 / -1; }
+  .brow .x { grid-row: 1; grid-column: 2; }
+}
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13px; background: var(--surface); color: var(--fg); border: none; border-right: 1px solid var(--line); padding: 6px 10px; cursor: pointer; }
+.seg button:last-child { border-right: none; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.change { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.change .where { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.change .old { color: var(--muted); text-decoration: line-through; }
+.change .new { color: var(--fg); }
+.change .del { margin-left: 0; justify-self: start; }
+.paper .nm { text-transform: uppercase; }
+
+/* Modal */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 20; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal { background: var(--bg); color: var(--fg); border-radius: 10px; width: min(760px, 100%); max-height: 100%; overflow: auto; padding: 20px; display: grid; gap: 14px; }
+.modal h2 { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 1; }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.step .n { font-family: var(--font-mono); width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 13px; }
+.step.done .n { background: var(--good); }
+.step > div { display: grid; gap: 8px; min-width: 0; }
+.kitout { display: grid; gap: 8px; }
+.kitout textarea { font-size: 14px; }
+
+/* Applications */
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.pipeline div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.pipeline b { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.pipeline span { font-size: 13px; color: var(--muted); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+td input, td select { font-size: 13px; padding: 5px 7px; }
+td .co { font-weight: 700; }
+td .sub { color: var(--muted); font-size: 13px; }
+
+footer .wrap { padding-block: 0 32px; font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+footer p { margin: 0; max-width: 80ch; }
+
+@media (max-width: 820px) {
+  .builder { grid-template-columns: minmax(0, 1fr); }
+  .paperwrap { position: static; }
+}
+@media (max-width: 640px) {
+  .opp { grid-template-columns: minmax(0,1fr); }
+  .side { justify-items: start; grid-auto-flow: column; justify-content: start; }
+  .count { margin-left: 0; width: 100%; }
+  .paper { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">For University of Utah business students</div>
+    <h1>Utah Business Internship Base</h1>
+    <p class="lede">Every business internship path we could find for U of U students. Build your resume once, then use each listing's Apply kit to get a tailored resume and cover letter, open the application, and log it in one step.</p>
+    <div class="stats"><span><b id="st-total">–</b> opportunities</span><span><b id="st-seen">–</b> with a recent posting seen</span><span id="st-mine-wrap" hidden><b id="st-mine">0</b> you've applied to</span></div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#browse" data-view="browse">Internships</a>
+      <a href="#resume" data-view="resume">My resume</a>
+      <a href="#applications" data-view="applications">My applications</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BROWSE -->
+<section id="v-browse">
+  <div class="filters">
+    <div class="wrap">
+      <div class="row">
+        <input type="search" id="q" placeholder="Search company, role, or keyword (e.g. tax, Lehi, marketing)" aria-label="Search opportunities">
+        <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+        <select id="season" aria-label="Season">
+          <option value="">Any season</option><option>Summer</option><option>Fall</option><option>Winter</option><option>Spring</option><option>Year-round</option>
+        </select>
+      </div>
+      <div class="chips" id="areas" role="group" aria-label="Filter by business area"></div>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="seenOnly"> Recent posting seen only</label>
+        <label class="toggle"><input type="checkbox" id="showClosed"> Show closed listings</label>
+        <label class="toggle" id="mineToggle" hidden><input type="checkbox" id="mineOnly"> My tracked only</label>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div class="wrap">
+      <details class="add" id="addBox" hidden>
+        <summary>Add an opportunity</summary>
+        <form class="formgrid" id="addForm" style="margin-top:12px">
+          <label>Company<input type="text" id="f-company" required></label>
+          <label>Program / role<input type="text" id="f-program" required></label>
+          <label>Location<input type="text" id="f-location" placeholder="Salt Lake City"></label>
+          <label>Category<select id="f-category"></select></label>
+          <label>Areas (comma separated)<input type="text" id="f-areas" placeholder="Finance, Accounting"></label>
+          <label>Season<input type="text" id="f-season" placeholder="Summer"></label>
+          <label>When to apply<input type="text" id="f-recruiting" placeholder="Apply Aug–Oct for next summer"></label>
+          <label>Pay<input type="text" id="f-pay" placeholder="Paid"></label>
+          <label class="full">Link<input type="url" id="f-link" placeholder="https://…"></label>
+          <label class="full">Notes<textarea id="f-notes" rows="2"></textarea></label>
+          <label class="toggle full"><input type="checkbox" id="f-seen"> I've seen a current posting</label>
+          <div class="row full"><button class="btn" type="submit">Add to the base</button><span class="msg" id="addMsg" role="status"></span></div>
+        </form>
+      </details>
+      <div id="list"><div class="empty">Loading opportunities…</div></div>
+    </div>
+  </main>
+</section>
+
+<!-- RESUME -->
+<section id="v-resume" hidden>
+  <div class="wrap" style="padding-block:18px 40px">
+    <div class="notice" id="resumeSignin" hidden>Sign in to claude.ai to build and save your resume. It's stored privately to your account.</div>
+    <div class="builder" id="builder" hidden>
+      <div style="display:grid;gap:12px;min-width:0">
+        <ol class="stepper" id="stepper" aria-label="Resume steps"></ol>
+        <div class="panel">
+
+          <div class="stepbody" data-step="start">
+            <div class="stephead"><h3>Let's build your resume</h3><span class="msg">Seven short steps. Everything formats itself into a clean, one-page business-school resume.</span></div>
+            <div class="drop" id="drop">
+              <b>Have a resume already?</b>
+              <span>Drop a PDF, Word (.docx) or text file. Claude reads it, fills in every step, and polishes it to a formal, professional standard.</span>
+              <label class="btn ghost small" for="file">Choose file</label>
+              <input type="file" id="file" accept=".pdf,.docx,.txt,.md" hidden>
+              <span class="msg" id="fileMsg">The file is read in your browser. Only what you save is kept.</span>
+            </div>
+            <details>
+              <summary class="msg" style="cursor:pointer">Or paste resume text</summary>
+              <textarea id="rawText" rows="6" placeholder="Paste your resume text here" style="margin-top:8px"></textarea>
+            </details>
+            <div class="row"><button class="btn" id="parseBtn" type="button" disabled>Read &amp; polish with Claude</button><span class="msg" id="parseMsg" role="status"></span></div>
+            <div class="row"><span class="msg">No resume yet? No problem.</span><button class="btn ghost small" type="button" id="scratchBtn">Start from scratch →</button></div>
+          </div>
+
+          <div class="stepbody" data-step="contact" hidden>
+            <div class="stephead"><h3>Contact</h3><span class="msg">How recruiters reach you. This goes at the top of the page.</span></div>
+            <div class="formgrid">
+              <label class="full">Full name<input type="text" id="r-name" placeholder="Jordan Smith" autocomplete="name"></label>
+              <label>Email<input type="email" id="r-email" placeholder="jordan.smith@utah.edu" autocomplete="email"></label>
+              <label>Phone<input type="tel" id="r-phone" placeholder="(801) 555-0123" autocomplete="tel"></label>
+              <label>City<input type="text" id="r-city" placeholder="Salt Lake City"></label>
+              <label>State<select id="r-state"></select></label>
+              <label class="full">LinkedIn (optional)<input type="text" id="r-links" placeholder="linkedin.com/in/jordansmith"></label>
+            </div>
+            <div class="tip"><b>Tip</b><span>Use your school email or a simple personal one (first.last@…). Skip your street address, since city and state are enough.</span></div>
+          </div>
+
+          <div class="stepbody" data-step="education" hidden>
+            <div class="stephead"><h3>Education</h3><span class="msg">Your current school goes first. Add high school only if you're a freshman.</span></div>
+            <div id="list-education" style="display:grid;gap:10px"></div>
+            <button class="btn ghost small" type="button" data-add="education" style="justify-self:start">+ Add another school</button>
+            <div class="tip"><b>Tip</b><span>List GPA if it's 3.0 or higher. Relevant coursework helps when you don't have much experience yet; pick 3–5 classes that match the jobs you want.</span></div>
+          </div>
+
+          <div class="stepbody" data-step="experience" hidden>
+            <div class="stephead"><h3>Experience</h3><span class="msg">Jobs and internships, most recent first. Part-time and summer jobs count.</span></div>
+            <div id="list-experience" style="display:grid;gap:10px"></div>
+            <button class="btn ghost small" type="button" data-add="experience" style="justify-self:start">+ Add another job</button>
+          </div>
+
+          <div class="stepbody" data-step="activities" hidden>
+            <div class="stephead"><h3>Leadership & activities</h3><span class="msg">Clubs, volunteering, sports, case competitions. Leadership roles matter most.</span></div>
+            <div id="list-activities" style="display:grid;gap:10px"></div>
+            <button class="btn ghost small" type="button" data-add="activities" style="justify-self:start">+ Add another activity</button>
+          </div>
+
+          <div class="stepbody" data-step="skills" hidden>
+            <div class="stephead"><h3>Skills</h3><span class="msg">Click a suggestion to add it, or type your own, separated by commas. Be specific: "Excel (PivotTables, XLOOKUP)" beats "Microsoft Office".</span></div>
+            <div id="skillGroups" style="display:grid;gap:12px"></div>
+          </div>
+
+          <div class="stepbody" data-step="review" hidden>
+            <div class="stephead"><h3>Review</h3><span class="msg">Fix anything flagged, then download.</span></div>
+            <div class="tip" id="polishBox">
+              <b>Make it formal</b>
+              <span>Claude edits every line to a polished, professional standard: strong verbs, consistent tense, official names and capitalization. It never adds facts. Where a number would help, it leaves a [#] for you to fill in.</span>
+              <div class="row"><button class="btn small" id="polishBtn" type="button">Polish with Claude</button><button class="btn ghost small" id="polishUndo" type="button" hidden>Undo polish</button><span class="msg" id="polishMsg" role="status"></span></div>
+              <div id="polishReport"></div>
+            </div>
+            <ul class="checks" id="checks"></ul>
+            <label class="field">Summary line (optional; most undergrad resumes skip this, and the Apply kit writes one per job)<textarea id="r-summary" rows="2"></textarea></label>
+            <div class="row"><button class="btn" id="dlResume" type="button">Download PDF</button><span class="msg" id="dlMsg" role="status"></span></div>
+          </div>
+
+        </div>
+        <div class="row navrow"><button class="btn ghost" id="prevStep" type="button">← Back</button><span class="msg" id="saveMsg" role="status"></span><button class="btn" id="nextStep" type="button">Next →</button></div>
+      </div>
+      <div class="paperwrap">
+        <div class="msg">Live preview</div>
+        <div class="paper" id="paper" aria-label="Resume preview"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="v-applications" hidden>
+  <div class="wrap" style="padding-block:18px 40px;display:grid;gap:14px">
+    <div class="pipeline" id="pipeline"></div>
+    <div class="row"><span class="msg" id="appsMsg">Follow-up dates are set 10 days after you apply. A short, polite check-in email to the recruiter is normal.</span><button class="btn ghost small" id="csvBtn" type="button" style="margin-left:auto">Export CSV</button></div>
+    <div id="appsTable"></div>
+  </div>
+</section>
+
+<!-- APPLY KIT -->
+<div class="scrim" id="kit" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="kitTitle">
+    <div class="row" style="justify-content:space-between;align-items:start">
+      <div><div class="eyebrow" style="color:var(--muted)">Apply kit</div><h2 id="kitTitle"></h2><div class="prog" id="kitProg"></div></div>
+      <button class="btn ghost small" id="kitClose" type="button">Close</button>
+    </div>
+    <div class="notice" id="kitNoResume" hidden>Add your resume first. Go to <a href="#resume" id="kitToResume">My resume</a>, upload or fill it in, then come back.</div>
+    <div id="kitSteps" style="display:grid;gap:14px">
+      <div class="step" id="step1"><span class="n">1</span><div>
+        <b>Tailor your resume and cover letter</b>
+        <span class="msg">Claude rewrites your summary and bullets to match this role and drafts a cover letter. It only uses what's on your resume and won't invent experience.</span>
+        <div class="row"><button class="btn" id="tailorBtn" type="button">Tailor with Claude</button><button class="btn ghost small" id="tailorStop" type="button" hidden>Stop</button><span class="msg" id="tailorMsg" role="status"></span></div>
+        <div class="kitout" id="kitOut" hidden>
+          <label class="field">Cover letter (edit anything in [brackets])<textarea id="coverText" rows="10"></textarea></label>
+          <div class="row">
+            <button class="btn ghost small" id="dlTailored" type="button">Download tailored resume PDF</button>
+            <button class="btn ghost small" id="dlCover" type="button">Download cover letter PDF</button>
+            <button class="btn ghost small" id="copyCover" type="button">Copy cover letter</button>
+            <span class="msg" id="kitDlMsg" role="status"></span>
+          </div>
+        </div>
+      </div></div>
+      <div class="step" id="step2"><span class="n">2</span><div>
+        <b>Open the application and log it</b>
+        <span class="msg">Opens the employer's careers page in a new tab and marks this one Applied with today's date. Upload the PDFs from step 1 there.</span>
+        <div class="row"><a class="btn" id="applyGo" target="_blank" rel="noopener">Open application &amp; mark applied ↗</a><span class="msg" id="applyMsg" role="status"></span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>How to read the tags.</b> "Posting seen" means we found a recent posting (2025–2027 cycles) for this employer in Utah. "Check site" means the employer hires business interns in or near Utah, but we haven't confirmed a current opening. "Needs recheck" means nobody has confirmed the listing in the last 45 days. Closed listings and ones past their deadline are hidden unless you turn on "Show closed listings". Always confirm on the careers site or Handshake before you apply.</p>
+    <p>Your resume, cover letters and application tracker are private to your account. Nobody else who opens this page can see them, including its owner. Independent student project, not affiliated with or endorsed by the University of Utah.</p>
+  </div>
+</footer>
+
+<script>
+const AREAS = ["Finance","Accounting","Marketing","Sales","IS & Analytics","Operations","Consulting","Management","Entrepreneurship","HR","International Business","Policy & Nonprofit"];
+const CATS = ["U of U program","Finance","Accounting","Consulting","Tech","Healthcare","Consumer & Industry","Sports & Entertainment","Government","National (recruits at Eccles)"];
+const STATUSES = [["saved","Saved"],["applied","Applied"],["interviewing","Interviewing"],["offer","Offer"],["pass","Not a fit"]];
+const STATUS_LABEL = Object.fromEntries(STATUSES);
+const FOLLOW_DAYS = 10;
+
+const state = {
+  opps: [], q: "", cat: "", season: "", areas: new Set(), seenOnly: false, mineOnly: false, showClosed: false,
+  apps: {}, uid: null, canEdit: false, db: null, sample: null, downloads: null, loaded: false, failed: false,
+  resume: emptyResume(), resumeLoaded: false, rawText: "", kitOpp: null, kit: null,
+};
+const $ = (id) => document.getElementById(id);
+function emptyResume() { return { name: "", email: "", phone: "", city: "", state: "UT", location: "", links: "", summary: "", education: [], experience: [], activities: [], skills: "", skillGroups: { technical: "", certifications: "", languages: "", interests: "" } }; }
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function safeUrl(u) { try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") ? x.href : null; } catch { return null; } }
+function today() { const d = new Date(); return d.toISOString().slice(0, 10); }
+function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+function fmtDate(iso) { if (!iso) return ""; const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+function hasResume(r) { return !!(r && (r.name || ["education","experience","activities"].some(k => (r[k] || []).some(x => x.school || x.org || x.title)))); }
+
+/* ---------- write queue per document ---------- */
+const queues = {};
+function writeDoc(path, body) {
+  const q = queues[path] || Promise.resolve();
+  queues[path] = q.then(() => state.db.doc(path).set(body));
+  return queues[path];
+}
+function saveApps() { if (!state.uid) return Promise.resolve(); return writeDoc("data/users/" + state.uid + "/tracker", { apps: state.apps }).catch(() => {}); }
+function setApp(id, patch) {
+  const cur = state.apps[id] || {};
+  const next = { ...cur, ...patch };
+  if (!next.status) delete state.apps[id]; else state.apps[id] = next;
+  renderAll(); return saveApps();
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ["browse", "resume", "applications"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "browse";
+  VIEWS.forEach(x => { $("v-" + x).hidden = x !== v; });
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "resume") renderResumeView();
+  if (v === "applications") renderApps();
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- browse ---------- */
+CATS.forEach(c => { const o = el("option", null, c); $("cat").appendChild(o); $("f-category").appendChild(o.cloneNode(true)); });
+AREAS.forEach(a => {
+  const b = el("button", "chip", a); b.type = "button"; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { state.areas.has(a) ? state.areas.delete(a) : state.areas.add(a); b.setAttribute("aria-pressed", state.areas.has(a)); renderList(); };
+  $("areas").appendChild(b);
+});
+$("q").oninput = e => { state.q = e.target.value.trim().toLowerCase(); renderList(); };
+$("cat").onchange = e => { state.cat = e.target.value; renderList(); };
+$("season").onchange = e => { state.season = e.target.value; renderList(); };
+$("seenOnly").onchange = e => { state.seenOnly = e.target.checked; renderList(); };
+$("showClosed").onchange = e => { state.showClosed = e.target.checked; renderList(); };
+
+/* freshness: lastVerified (YYYY-MM-DD) or legacy checked (YYYY-MM); deadline (YYYY-MM-DD); status "closed" */
+const STALE_DAYS = 45;
+function verifiedOn(o) { return o.lastVerified || (o.checked ? o.checked + "-01" : ""); }
+function isClosed(o) { return o.status === "closed" || (!!o.deadline && o.deadline < today()); }
+function isStale(o) { const v = verifiedOn(o); return !v || addDays(v, STALE_DAYS) < today(); }
+function isOpenSeen(o) { return o.status === "posting-seen" && !isClosed(o) && !isStale(o); }
+$("mineOnly").onchange = e => { state.mineOnly = e.target.checked; renderList(); };
+
+function matches(o) {
+  if (state.cat && o.category !== state.cat) return false;
+  if (state.season && !(o.season || "").includes(state.season)) return false;
+  if (!state.showClosed && isClosed(o)) return false;
+  if (state.seenOnly && !isOpenSeen(o)) return false;
+  if (state.mineOnly && !state.apps[o.id]) return false;
+  if (state.areas.size && !(o.areas || []).some(a => state.areas.has(a))) return false;
+  if (state.q) {
+    const hay = [o.company, o.program, o.location, o.category, o.notes, o.season, (o.areas || []).join(" ")].join(" ").toLowerCase();
+    if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+function renderStats() {
+  $("st-total").textContent = state.loaded ? state.opps.length : "–";
+  $("st-seen").textContent = state.loaded ? state.opps.filter(isOpenSeen).length : "–";
+  $("st-mine").textContent = Object.values(state.apps).filter(a => ["applied","interviewing","offer"].includes(a.status)).length;
+}
+function renderList() {
+  renderStats();
+  const list = $("list");
+  if (state.failed) { list.replaceChildren(el("div", "notice", "The opportunity list couldn't load in this view. Sign in to claude.ai and reopen this page to see it.")); $("count").textContent = ""; return; }
+  if (!state.loaded) return;
+  if (!state.opps.length) { list.replaceChildren(el("div", "empty", "No opportunities yet. Editors can add the first one with “Add an opportunity” above.")); $("count").textContent = ""; return; }
+  const shown = state.opps.filter(matches);
+  $("count").textContent = `Showing ${shown.length} of ${state.opps.length}`;
+  if (!shown.length) { list.replaceChildren(el("div", "empty", "Nothing matches these filters. Clear a filter or try a broader search.")); return; }
+  const frag = document.createDocumentFragment();
+  shown.forEach(o => frag.appendChild(card(o)));
+  list.replaceChildren(frag);
+}
+function statusPill(app) {
+  if (!app) return null;
+  const due = app.status === "applied" && app.appliedAt && addDays(app.appliedAt, FOLLOW_DAYS) <= today();
+  return el("span", "pill " + (due ? "s-due" : "s-" + app.status), due ? "Follow up" : STATUS_LABEL[app.status] + (app.appliedAt && app.status === "applied" ? " " + fmtDate(app.appliedAt) : ""));
+}
+function card(o) {
+  const a = el("article", "opp");
+  const main = el("div"); main.style.cssText = "display:grid;gap:6px;min-width:0";
+  main.appendChild(el("h2", null, o.company));
+  main.appendChild(el("div", "prog", o.program));
+  const meta = el("div", "meta");
+  [["Where", o.location], ["Season", o.season], ["Apply", o.recruiting], ["Deadline", o.deadline ? fmtDate(o.deadline) : ""], ["Pay", o.pay], ["Checked", verifiedOn(o) ? new Date(verifiedOn(o) + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: o.lastVerified ? "numeric" : undefined, year: "numeric" }) : ""]].forEach(([k, v]) => {
+    if (!v) return; const s = el("span"); s.append(el("b", null, k + " "), document.createTextNode(v)); meta.appendChild(s);
+  });
+  main.appendChild(meta);
+  const tags = el("div", "tags"); (o.areas || []).forEach(t => tags.appendChild(el("span", "tag", t))); main.appendChild(tags);
+  if (o.notes) main.appendChild(el("p", "notes", o.notes));
+  a.appendChild(main);
+
+  const side = el("div", "side");
+  side.appendChild(isClosed(o) ? el("span", "pill s-pass", "Closed") : isStale(o) ? el("span", "pill check", "Needs recheck") : el("span", "pill " + (o.status === "posting-seen" ? "seen" : "check"), o.status === "posting-seen" ? "Posting seen" : "Check site"));
+  const sp = statusPill(state.apps[o.id]); if (sp) side.appendChild(sp);
+  a.appendChild(side);
+
+  const links = el("div", "links");
+  if (state.uid) {
+    const k = el("button", "btn small", "Apply kit"); k.type = "button"; k.onclick = () => openKit(o); links.appendChild(k);
+    if (!state.apps[o.id]) { const s = el("button", "btn ghost small", "Save"); s.type = "button"; s.onclick = () => setApp(o.id, { status: "saved", savedAt: today() }); links.appendChild(s); }
+  }
+  const site = safeUrl(o.link);
+  if (site) { const l = el("a", null, "Careers site ↗"); l.href = site; l.target = "_blank"; l.rel = "noopener"; links.appendChild(l); }
+  const q = encodeURIComponent(`${o.company} ${o.program.split(/[(/]/)[0]} internship Utah`);
+  const s = el("a", null, "Find current postings ↗"); s.href = "https://www.google.com/search?q=" + q; s.target = "_blank"; s.rel = "noopener"; links.appendChild(s);
+  if (state.canEdit) {
+    const d = el("button", "del", "Remove"); d.type = "button";
+    d.onclick = async () => {
+      if (d.dataset.armed !== "1") { d.dataset.armed = "1"; d.textContent = "Click again to remove"; return; }
+      try { await state.db.doc("opportunities/" + o.id).delete(); } catch { d.textContent = "Couldn't remove"; }
+    };
+    links.appendChild(d);
+  }
+  a.appendChild(links);
+  return a;
+}
+
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const company = $("f-company").value.trim(), program = $("f-program").value.trim();
+  if (!company || !program) return;
+  const id = (company + " " + program).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || ("opp-" + Date.now());
+  const doc = {
+    company, program, areas: $("f-areas").value.split(",").map(s => s.trim()).filter(Boolean),
+    category: $("f-category").value, location: $("f-location").value.trim(), season: $("f-season").value.trim(),
+    recruiting: $("f-recruiting").value.trim(), pay: $("f-pay").value.trim(), link: $("f-link").value.trim(),
+    notes: $("f-notes").value.trim(), status: $("f-seen").checked ? "posting-seen" : "check-site", checked: today().slice(0, 7)
+  };
+  $("addMsg").textContent = "Saving…";
+  try { await state.db.doc("opportunities/" + id).set(doc); $("addForm").reset(); $("addMsg").textContent = "Added " + company + "."; }
+  catch { $("addMsg").textContent = "Couldn't save. You need editor access to add opportunities."; }
+});
+
+/* ---------- resume builder (guided) ---------- */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const US_STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+const THIS_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: 16 }, (_, i) => String(THIS_YEAR + 5 - i));
+const VERBS = ["Analyzed","Achieved","Advised","Assisted","Audited","Automated","Built","Collaborated","Coordinated","Created","Delivered","Designed","Developed","Directed","Evaluated","Exceeded","Forecasted","Generated","Grew","Implemented","Improved","Increased","Launched","Led","Managed","Mentored","Modeled","Negotiated","Organized","Pitched","Prepared","Presented","Processed","Reconciled","Recruited","Reduced","Researched","Resolved","Saved","Sold","Streamlined","Supervised","Trained","Wrote"];
+const WEAK = ["helped","worked","did","was","responsible","duties","handled","participated"];
+const STEPS = [["start","Start"],["contact","Contact"],["education","Education"],["experience","Experience"],["activities","Leadership"],["skills","Skills"],["review","Review"]];
+const SKILL_GROUPS = [
+  ["technical", "Technical", ["Excel (PivotTables, XLOOKUP)","PowerPoint","Tableau","Power BI","SQL","Python","QuickBooks","Salesforce","Google Analytics","HubSpot","Canva","Bloomberg Terminal"]],
+  ["certifications", "Certifications", ["Bloomberg Market Concepts","Microsoft Office Specialist: Excel","Google Analytics Certification","HubSpot Inbound Marketing","Salesforce Trailhead"]],
+  ["languages", "Languages", ["Spanish (fluent)","Spanish (conversational)","Portuguese (fluent)","Mandarin (conversational)","ASL"]],
+  ["interests", "Interests", ["Skiing","Hiking","Rock climbing","Personal finance","Basketball","Photography"]],
+];
+const ENTRY_BLANK = {
+  education: () => ({ school: "", city: "", state: "UT", degree: "", major: "", minor: "", gradMonth: "", gradYear: "", gradStatus: "", gpa: "", honors: "", coursework: "" }),
+  experience: () => ({ org: "", city: "", state: "UT", title: "", startMonth: "", startYear: "", endMonth: "", endYear: "", current: false, bullets: ["", ""] }),
+  activities: () => ({ org: "", city: "", state: "UT", title: "", startMonth: "", startYear: "", endMonth: "", endYear: "", current: false, bullets: [""] }),
+};
+const ENTRY_LABEL = { education: "School", experience: "Job", activities: "Activity" };
+
+function toMonth(s) { if (!s) return ""; const t = String(s).trim().toLowerCase(); return MONTHS.find(m => t.startsWith(m.toLowerCase())) || ""; }
+function parseRange(s) {
+  const out = { startMonth: "", startYear: "", endMonth: "", endYear: "", current: false };
+  if (!s) return out;
+  const re = /(?:([A-Za-z]{3,9})\.?\s+)?((?:19|20)\d{2})/g; const hits = []; let m;
+  while ((m = re.exec(s))) hits.push([toMonth(m[1]), m[2]]);
+  if (hits[0]) [out.startMonth, out.startYear] = hits[0];
+  if (/present|current|now/i.test(s)) out.current = true; else if (hits[1]) [out.endMonth, out.endYear] = hits[1];
+  return out;
+}
+function migrate(r0) {
+  const r = { ...emptyResume(), ...r0 };
+  if (r.phone) r.phone = fmtPhone(r.phone);
+  if (!r.city && r.location) { const [c, st] = r.location.split(",").map(x => x.trim()); r.city = c || ""; r.state = (st || "").toUpperCase().slice(0, 2); }
+  r.education = (r.education || []).map(e => {
+    const x = { ...ENTRY_BLANK.education(), state: "", ...e };
+    if (!x.gradYear && e.grad) { const p = parseRange(e.grad); x.gradMonth = p.startMonth; x.gradYear = p.startYear; }
+    if (!x.major && e.degree && !e.major) x.degree = e.degree;
+    return x;
+  });
+  ["experience", "activities"].forEach(k => {
+    r[k] = (r[k] || []).map(x => {
+      const y = { ...ENTRY_BLANK[k](), state: "", ...x, bullets: Array.isArray(x.bullets) ? x.bullets : [] };
+      if (!y.startYear && x.dates) Object.assign(y, parseRange(x.dates));
+      if (!y.city && x.location) { const [c, st] = x.location.split(",").map(s => s.trim()); y.city = c || ""; y.state = (st || "").toUpperCase().slice(0, 2); }
+      return y;
+    });
+  });
+  if (!(r0.skillGroups && Object.values(r0.skillGroups).some(Boolean))) {
+    r.skillGroups = { technical: "", certifications: "", languages: "", interests: "" };
+    (r.skills || "").split(/\n|;/).map(s => s.trim()).filter(Boolean).forEach(line => {
+      const m = line.match(/^([^:]{2,20}):\s*(.*)$/);
+      const g = m && SKILL_GROUPS.find(([, lab]) => lab.toLowerCase().startsWith(m[1].toLowerCase().slice(0, 4)));
+      if (g) r.skillGroups[g[0]] = m[2]; else r.skillGroups.technical = [r.skillGroups.technical, line].filter(Boolean).join(", ");
+    });
+  }
+  composeDerived(r);
+  return r;
+}
+function composeDerived(r) {
+  r.location = [r.city, r.state].filter(Boolean).join(", ");
+  if (r.skillGroups) r.skills = SKILL_GROUPS.map(([k, lab]) => r.skillGroups[k] ? `${lab}: ${r.skillGroups[k]}` : "").filter(Boolean).join("\n");
+}
+
+/* formatting helpers */
+const place = x => [x.city, x.state].filter(Boolean).join(", ") || x.location || "";
+const mY = (m, y) => [m, y].filter(Boolean).join(" ");
+function range(x) {
+  if (!x.startYear && !x.current && !x.endYear) return x.dates || "";
+  const end = x.current ? "Present" : mY(x.endMonth, x.endYear);
+  return [mY(x.startMonth, x.startYear), end].filter(Boolean).join(" – ");
+}
+const GRAD_STATUSES = ["expected", "inprogress", "graduated"];
+function autoGradStatus(e) {
+  if (!e.gradYear) return "";
+  const mi = MONTHS.indexOf(e.gradMonth); return new Date(+e.gradYear, mi < 0 ? 4 : mi, 28) > new Date() ? "expected" : "graduated";
+}
+function gradText(e) {
+  const date = e.gradYear ? mY(e.gradMonth, e.gradYear) : (e.grad || "");
+  const st = GRAD_STATUSES.includes(e.gradStatus) ? e.gradStatus : autoGradStatus(e);
+  if (st === "inprogress") return "In Progress";
+  if (st === "expected") return date ? (/^expected/i.test(date) ? date : "Expected " + date) : "";
+  return date;
+}
+function degreeLine(e) {
+  let s = e.major ? `${e.degree || "Bachelor of Science"} in ${e.major}` : (e.degree || "");
+  if (e.minor) s += `, Minor in ${e.minor}`;
+  return s;
+}
+function fmtPhone(p) { const d = String(p).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : p.trim(); }
+function fmtName(n) { const t = n.trim().replace(/\s+/g, " "); return (t === t.toLowerCase() || t === t.toUpperCase()) ? t.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()) : t; }
+function fmtLink(l) { return l.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, ""); }
+function cleanBullet(b) { let s = String(b || "").trim().replace(/^[•\-*]\s*/, ""); if (!s) return ""; s = s.charAt(0).toUpperCase() + s.slice(1); return s.replace(/[.;,\s]+$/, ""); }
+
+/* one model feeds both the preview and the PDF */
+function model(r) {
+  const filled = x => Object.entries(x).some(([k, v]) => k !== "state" && k !== "current" && k !== "bullets" && v) || (x.bullets || []).some(Boolean);
+  return {
+    name: (r.name || "").trim() || "Your Name",
+    contact: [r.location || place(r), r.phone, r.email, r.links].filter(Boolean),
+    summary: (r.summary || "").trim(),
+    education: (r.education || []).filter(filled).map(e => ({
+      left: e.school, right: place(e), l2: degreeLine(e), r2: gradText(e),
+      extra: [[e.gpa && `GPA: ${e.gpa}`, e.honors && `Honors: ${e.honors}`].filter(Boolean).join("  |  "), e.coursework && `Relevant Coursework: ${e.coursework}`].filter(Boolean),
+    })),
+    sections: [["experience", "Experience"], ["activities", "Leadership & Activities"]].map(([k, t]) => ({
+      title: t, items: (r[k] || []).filter(filled).map(x => ({ left: x.org, right: place(x), l2: x.title, r2: range(x), bullets: (x.bullets || []).map(cleanBullet).filter(Boolean) })),
+    })).filter(s => s.items.length),
+    skills: (r.skills || "").split(/\n/).map(s => s.trim()).filter(Boolean).map(l => { const m = l.match(/^([^:]{2,24}):\s*(.*)$/); return m ? [m[1], m[2]] : ["", l]; }),
+  };
+}
+
+function renderPaper(r = state.resume, root = $("paper")) {
+  root.replaceChildren();
+  if (!hasResume(r)) { root.appendChild(el("p", "ph", "Your resume builds itself here as you go through the steps.")); return; }
+  const M = model(r);
+  root.appendChild(el("div", "nm", M.name));
+  root.appendChild(el("div", "ct", M.contact.join("  |  ")));
+  if (M.summary) root.appendChild(el("p", null, M.summary));
+  const two = (l, rt, cls) => { const ln = el("div", "ln"); ln.append(el(cls === "it" ? "span" : "b", cls === "it" ? "it" : null, l || ""), el("span", null, rt || "")); return ln; };
+  if (M.education.length) {
+    root.appendChild(el("div", "sec", "Education"));
+    M.education.forEach(e => { root.appendChild(two(e.left, e.right)); if (e.l2 || e.r2) root.appendChild(two(e.l2, e.r2, "it")); e.extra.forEach(x => root.appendChild(el("div", null, x))); });
+  }
+  M.sections.forEach(s => {
+    root.appendChild(el("div", "sec", s.title));
+    s.items.forEach(x => {
+      root.appendChild(two(x.left, x.right)); if (x.l2 || x.r2) root.appendChild(two(x.l2, x.r2, "it"));
+      if (x.bullets.length) { const ul = el("ul"); x.bullets.forEach(b => ul.appendChild(el("li", null, b))); root.appendChild(ul); }
+    });
+  });
+  if (M.skills.length) {
+    root.appendChild(el("div", "sec", "Skills & Interests"));
+    M.skills.forEach(([lab, txt]) => { const d = el("div", "sk"); if (lab) d.appendChild(el("b", null, lab + ": ")); d.appendChild(document.createTextNode(txt)); root.appendChild(d); });
+  }
+}
+
+/* saving */
+let resumeTimer = null;
+function changed() {
+  composeDerived(state.resume); renderPaper(); renderStepper();
+  $("saveMsg").textContent = "Saving…";
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(async () => {
+    try { await writeDoc("data/users/" + state.uid + "/resume", { ...state.resume, updatedAt: new Date().toISOString() }); $("saveMsg").textContent = "Saved"; }
+    catch { $("saveMsg").textContent = "Couldn't save. Check that you're signed in."; }
+  }, 900);
+}
+
+/* small DOM builders */
+function input(id, value, ph, onInput, type = "text") { const i = el("input"); i.type = type; i.id = id; i.value = value || ""; if (ph) i.placeholder = ph; i.oninput = () => onInput(i.value, i); return i; }
+function select(id, opts, value, blank, onChange) {
+  const s = el("select"); s.id = id; if (blank != null) { const o = el("option", null, blank); o.value = ""; s.appendChild(o); }
+  opts.forEach(v => { const o = el("option", null, v); o.value = v; s.appendChild(o); }); s.value = value || ""; s.onchange = () => onChange(s.value); return s;
+}
+function lab(text, ctl, cls) { const l = el("label", cls || null, text); l.appendChild(ctl); return l; }
+function datalist(id, items) { if ($(id)) return; const d = el("datalist"); d.id = id; items.forEach(v => { const o = el("option"); o.value = v; d.appendChild(o); }); document.body.appendChild(d); }
+datalist("dl-verbs", VERBS);
+datalist("dl-schools", ["University of Utah, David Eccles School of Business", "University of Utah", "Salt Lake Community College", "Utah State University", "Brigham Young University", "Weber State University", "Utah Valley University"]);
+datalist("dl-degrees", ["Bachelor of Science", "Bachelor of Arts", "Master of Business Administration", "Master of Accounting", "Associate of Science", "High School Diploma"]);
+datalist("dl-majors", ["Accounting", "Business Administration", "Entrepreneurship", "Finance", "Information Systems", "Marketing", "Operations and Supply Chain", "Quantitative Analysis of Markets and Organizations", "Economics", "Business Analytics"]);
+$("r-state").replaceWith(select("r-state", US_STATES, "", "—", v => { state.resume.state = v; changed(); }));
+
+/* contact */
+[["name", fmtName], ["email", s => s.trim().toLowerCase()], ["phone", fmtPhone], ["city", s => s.trim()], ["links", fmtLink], ["summary", s => s.trim()]].forEach(([k, fmt]) => {
+  const i = $("r-" + k);
+  i.addEventListener("input", () => { state.resume[k] = i.value; changed(); });
+  i.addEventListener("blur", () => { const v = fmt(i.value); if (v !== i.value) { i.value = v; state.resume[k] = v; changed(); } });
+});
+
+/* bullets */
+function bulletChecks(b, current) {
+  const s = cleanBullet(b); const first = (s.split(/\s+/)[0] || "").toLowerCase();
+  if (!s) return [];
+  const out = [];
+  if (/^(i|my|me)$/.test(first) || /\b(I|my)\b/.test(s)) out.push(["bad", "Drop “I/my”"]);
+  else if (WEAK.includes(first)) out.push(["bad", `Try a stronger verb than “${first}”`]);
+  else if (VERBS.some(v => v.toLowerCase() === first) || /ed$/.test(first) || (current && /s$/.test(first)) || /^(led|built|grew|sold|ran|won|wrote|taught|drove|made|brought|began|chose)$/.test(first)) out.push(["ok", "✓ Action verb"]);
+  else out.push(["bad", "Start with an action verb"]);
+  const real = s.replace(/\[[^\]]*\]/g, "");
+  out.push(/\[(#|%|\$)\]/.test(s) ? ["bad", "Replace the [#] with your real number"] : /\d|%|\$/.test(real) ? ["ok", "✓ Has a number"] : ["bad", "Add a number (how many, how much, %)"]);
+  out.push(s.length > 170 ? ["bad", `${s.length} chars, a bit long`] : s.length < 35 ? ["bad", "Add more detail"] : ["ok", `✓ ${s.length} chars`]);
+  return out;
+}
+function renderBulletRow(box, item, j, idBase) {
+  const row = el("div", "brow");
+  const text = item.bullets[j] || ""; const sp = text.indexOf(" ");
+  const verbI = input(`${idBase}-b${j}-verb`, sp < 0 ? text : text.slice(0, sp), "Verb", null); verbI.setAttribute("list", "dl-verbs"); verbI.setAttribute("aria-label", "Action verb");
+  const restI = input(`${idBase}-b${j}-rest`, sp < 0 ? "" : text.slice(sp + 1), "what you did + how + the result (with a number)", null); restI.className = "rest"; restI.setAttribute("aria-label", "Rest of bullet");
+  const checks = el("div", "bcheck");
+  const update = () => { item.bullets[j] = [verbI.value.trim(), restI.value.trim()].filter(Boolean).join(" "); checks.replaceChildren(...bulletChecks(item.bullets[j], item.current).map(([c, t]) => el("span", c, t))); changed(); };
+  verbI.oninput = update; restI.oninput = update;
+  const x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove bullet");
+  x.onclick = () => { item.bullets.splice(j, 1); renderEntries(currentStepKey()); changed(); };
+  row.append(verbI, restI, x, checks); box.appendChild(row);
+  checks.replaceChildren(...bulletChecks(text, item.current).map(([c, t]) => el("span", c, t)));
+}
+
+function gradSeg(item, id) {
+  const wrap = el("div", "field"); wrap.appendChild(el("span", null, "Show as"));
+  const seg = el("div", "seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Graduation status");
+  const cur = GRAD_STATUSES.includes(item.gradStatus) ? item.gradStatus : (autoGradStatus(item) || "expected");
+  [["expected", "Expected"], ["inprogress", "In progress"], ["graduated", "Graduated"]].forEach(([v, t]) => {
+    const b = el("button", null, t); b.type = "button"; b.id = `${id}-gs-${v}`; b.setAttribute("aria-pressed", String(cur === v));
+    b.onclick = () => { item.gradStatus = v; seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); changed(); };
+    seg.appendChild(b);
+  });
+  wrap.appendChild(seg); return wrap;
+}
+
+/* entries */
+function renderEntries(key) {
+  const box = $("list-" + key); if (!box) return; box.replaceChildren();
+  const items = state.resume[key];
+  items.forEach((item, i) => {
+    const ent = el("div", "entry"); const id = `${key}-${i}`;
+    const head = el("div", "row"); head.appendChild(el("b", null, `${ENTRY_LABEL[key]} ${i + 1}`));
+    if (i > 0) { const up = el("button", "del", "Move up"); up.type = "button"; up.onclick = () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; renderEntries(key); changed(); }; head.appendChild(up); }
+    const rm = el("button", "del", "Remove"); rm.type = "button"; rm.style.marginLeft = "auto";
+    rm.onclick = () => { if (rm.dataset.armed !== "1") { rm.dataset.armed = "1"; rm.textContent = "Click again to remove"; return; } items.splice(i, 1); renderEntries(key); changed(); };
+    head.appendChild(rm); ent.appendChild(head);
+    const g = el("div", "formgrid");
+    const set = f => v => { item[f] = v; changed(); };
+    const where = el("div", "pair"); where.append(input(`${id}-city`, item.city, "City", set("city")), select(`${id}-state`, US_STATES, item.state, "State", set("state")));
+    if (key === "education") {
+      const sc = input(`${id}-school`, item.school, "University of Utah, David Eccles School of Business", set("school")); sc.setAttribute("list", "dl-schools");
+      const dg = input(`${id}-degree`, item.degree, "Bachelor of Science", set("degree")); dg.setAttribute("list", "dl-degrees");
+      const mj = input(`${id}-major`, item.major, "Finance", set("major")); mj.setAttribute("list", "dl-majors");
+      const gr = el("div", "pair"); gr.append(select(`${id}-gradMonth`, MONTHS, item.gradMonth, "Month", set("gradMonth")), select(`${id}-gradYear`, YEARS, item.gradYear, "Year", set("gradYear")));
+      g.append(lab("School", sc, "full"), lab("Location", where), lab("Graduation date", gr), gradSeg(item, id), lab("Degree", dg), lab("Major", mj), lab("Minor (optional)", input(`${id}-minor`, item.minor, "Spanish", set("minor"))),
+        lab("GPA (if 3.0+)", input(`${id}-gpa`, item.gpa, "3.72/4.00", set("gpa"))), lab("Honors & scholarships (optional)", input(`${id}-honors`, item.honors, "Dean's List (4 semesters), Eccles Scholar", set("honors")), "full"),
+        lab("Relevant coursework (optional)", input(`${id}-coursework`, item.coursework, "Financial Accounting, Corporate Finance, Business Statistics", set("coursework")), "full"));
+    } else {
+      const st = el("div", "pair"); st.append(select(`${id}-startMonth`, MONTHS, item.startMonth, "Month", set("startMonth")), select(`${id}-startYear`, YEARS, item.startYear, "Year", set("startYear")));
+      const en = el("div", "pair"); const em = select(`${id}-endMonth`, MONTHS, item.endMonth, "Month", set("endMonth")), ey = select(`${id}-endYear`, YEARS, item.endYear, "Year", set("endYear")); en.append(em, ey);
+      em.disabled = ey.disabled = !!item.current;
+      const cur = el("input"); cur.type = "checkbox"; cur.id = `${id}-current`; cur.checked = !!item.current;
+      cur.onchange = () => { item.current = cur.checked; em.disabled = ey.disabled = cur.checked; changed(); };
+      const curL = el("label", "toggle"); curL.append(cur, document.createTextNode(key === "experience" ? " I currently work here" : " I'm still involved"));
+      g.append(lab(key === "experience" ? "Company / organization" : "Organization", input(`${id}-org`, item.org, key === "experience" ? "Zions Bank" : "Eccles Finance Club", set("org"))),
+        lab(key === "experience" ? "Job title" : "Your role", input(`${id}-title`, item.title, key === "experience" ? "Teller" : "VP of Events", set("title"))),
+        lab("Location", where), lab("Start", st), lab("End", en), curL);
+      const bl = el("div", "bullets full");
+      bl.appendChild(el("div", "msg", "Bullet points: what you did, how, and the result. Aim for 2–4 per role."));
+      const ex = el("div", "tip"); ex.append(el("b", null, "Formula: Verb + what you did + how + result"), el("span", "ex", key === "experience" ? "Processed 120+ daily transactions with 100% cash-drawer accuracy over 8 months" : "Organized 6 networking events with Salt Lake employers, growing attendance 40%"));
+      bl.appendChild(ex);
+      if (!item.bullets.length) item.bullets.push("");
+      item.bullets.forEach((_, j) => renderBulletRow(bl, item, j, id));
+      if (item.bullets.length < 5) { const ab = el("button", "btn ghost small", "+ Add bullet"); ab.type = "button"; ab.style.justifySelf = "start"; ab.onclick = () => { item.bullets.push(""); renderEntries(key); }; bl.appendChild(ab); }
+      g.appendChild(bl);
+    }
+    ent.appendChild(g); box.appendChild(ent);
+  });
+}
+document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const k = b.dataset.add; state.resume[k].push(ENTRY_BLANK[k]()); renderEntries(k); changed(); });
+
+/* skills */
+function renderSkills() {
+  const box = $("skillGroups"); box.replaceChildren();
+  SKILL_GROUPS.forEach(([k, label, sugg]) => {
+    const wrap = el("div"); wrap.style.cssText = "display:grid;gap:6px";
+    const i = input(`sk-${k}`, state.resume.skillGroups[k], sugg.slice(0, 2).join(", "), v => { state.resume.skillGroups[k] = v; changed(); });
+    i.addEventListener("blur", () => { const v = i.value.split(",").map(s => s.trim()).filter(Boolean).join(", "); if (v !== i.value) { i.value = v; state.resume.skillGroups[k] = v; changed(); } });
+    const chips = el("div", "minichips");
+    sugg.forEach(s => { const b = el("button", null, "+ " + s); b.type = "button"; b.onclick = () => {
+      const cur = i.value.split(",").map(x => x.trim()).filter(Boolean); if (cur.some(c => c.toLowerCase() === s.toLowerCase())) return;
+      cur.push(s); i.value = cur.join(", "); state.resume.skillGroups[k] = i.value; changed(); b.remove(); };
+      if (!(state.resume.skillGroups[k] || "").toLowerCase().includes(s.toLowerCase())) chips.appendChild(b); });
+    wrap.append(lab(label, i), chips); box.appendChild(wrap);
+  });
+}
+
+/* review */
+async function renderReview() {
+  const r = state.resume, M = model(r), ul = $("checks"); ul.replaceChildren();
+  const allB = M.sections.flatMap(s => s.items.flatMap(x => x.bullets));
+  const weak = allB.filter(b => bulletChecks(b).some(([c, t]) => c === "bad" && !/number|chars|detail/.test(t))).length;
+  const nums = allB.filter(b => /\d|%|\$/.test(b.replace(/\[[^\]]*\]/g, ""))).length;
+  const ph = (JSON.stringify(r).match(/\[(#|%|\$)\]/g) || []).length;
+  const items = [
+    [!!(r.name && r.email && r.phone), "Name, email and phone", "contact"],
+    [/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(r.email || ""), "Email looks valid", "contact"],
+    [M.education.some(e => e.left && e.r2), "School with graduation date", "education"],
+    [M.sections.some(s => s.title === "Experience"), "At least one job or internship", "experience"],
+    [M.sections.every(s => s.items.every(x => x.r2)), "Every role has dates", "experience"],
+    [M.sections.every(s => s.items.every(x => x.bullets.length >= 2)) && allB.length > 0, "Each role has 2+ bullets", "experience"],
+    [allB.length > 0 && weak === 0, allB.length ? `Bullets start with strong action verbs (${allB.length - weak}/${allB.length})` : "Bullets start with strong action verbs", "experience"],
+    [allB.length > 0 && nums / allB.length >= 0.5, `At least half your bullets have numbers (${nums}/${allB.length})`, "experience"],
+    [!!r.skills, "Skills listed", "skills"],
+    [ph === 0, ph ? `Replace ${ph} placeholder${ph > 1 ? "s" : ""} like [#] with real numbers` : "No placeholders left to fill in", "experience"],
+  ];
+  items.forEach(([ok, text, step]) => {
+    const li = el("li"); li.append(el("span", "pill " + (ok ? "s-offer" : "s-due"), ok ? "Good" : "Fix"), el("span", null, text));
+    if (!ok) { const f = el("button", "fix", "Go fix"); f.type = "button"; f.onclick = () => goStep(step); li.appendChild(f); }
+    ul.appendChild(li);
+  });
+  const len = el("li"); len.append(el("span", "pill s-saved", "…"), el("span", null, "Checking it fits on one page")); ul.appendChild(len);
+  try {
+    const d = await fitDoc(r), pages = d.getNumberOfPages();
+    len.replaceChildren(el("span", "pill " + (pages === 1 ? "s-offer" : "s-due"), pages === 1 ? "Good" : "Fix"), el("span", null, pages === 1 ? (d.fitScale < 1 ? "Fits on one page (spacing tightened slightly)" : "Fits on one page") : `Runs to ${pages} pages even with tighter spacing. Cut older roles or bullets.`));
+  } catch { len.remove(); }
+}
+
+/* stepper */
+state.step = 0;
+const currentStepKey = () => STEPS[state.step][0];
+function stepDone(k) {
+  const r = state.resume, M = model(r);
+  return k === "start" ? hasResume(r) : k === "contact" ? !!(r.name && r.email && r.phone) : k === "education" ? M.education.length > 0
+    : k === "experience" ? M.sections.some(s => s.title === "Experience") : k === "activities" ? M.sections.some(s => s.title !== "Experience") : k === "skills" ? !!r.skills : false;
+}
+function renderStepper() {
+  const ol = $("stepper"); ol.replaceChildren();
+  STEPS.forEach(([k, label], i) => {
+    const li = el("li"); const b = el("button", stepDone(k) ? "done" : null, `${i + 1}. ${label}`); b.type = "button";
+    if (i === state.step) b.setAttribute("aria-current", "step"); b.onclick = () => goStep(k); li.appendChild(b); ol.appendChild(li);
+  });
+}
+function goStep(k) {
+  state.step = Math.max(0, STEPS.findIndex(s => s[0] === k));
+  document.querySelectorAll(".stepbody").forEach(s => { s.hidden = s.dataset.step !== k; });
+  if (ENTRY_BLANK[k]) { if (!state.resume[k].length && k !== "activities") state.resume[k].push(ENTRY_BLANK[k]()); renderEntries(k); }
+  if (k === "skills") renderSkills();
+  if (k === "review") { renderReview(); renderPolishReport(); $("polishBtn").hidden = !state.sample; }
+  $("prevStep").style.visibility = state.step === 0 ? "hidden" : "visible";
+  const next = STEPS[state.step + 1]; $("nextStep").hidden = !next; if (next) $("nextStep").textContent = `Next: ${next[1]} →`;
+  renderStepper();
+}
+$("prevStep").onclick = () => goStep(STEPS[Math.max(0, state.step - 1)][0]);
+$("nextStep").onclick = () => { goStep(STEPS[Math.min(STEPS.length - 1, state.step + 1)][0]); $("builder").scrollIntoView({ block: "start" }); };
+$("scratchBtn").onclick = () => goStep("contact");
+
+function fillContact() {
+  ["name", "email", "phone", "city", "links", "summary"].forEach(k => { $("r-" + k).value = state.resume[k] || ""; });
+  $("r-state").value = state.resume.state || "";
+}
+let builderShown = false;
+function renderResumeView() {
+  $("resumeSignin").hidden = !!state.uid || !state.loaded;
+  $("builder").hidden = !state.uid;
+  if (!state.uid) return;
+  fillContact(); renderPaper();
+  if (!builderShown) { builderShown = true; goStep(hasResume(state.resume) ? "review" : "start"); } else goStep(currentStepKey());
+}
+
+/* file reading (all local) */
+const LIBS = {
+  pdf: ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"],
+  docx: ["https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"],
+  jspdf: ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"],
+};
+const loaded = {};
+function loadScript(src) { return loaded[src] ||= new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("load")); document.head.appendChild(s); }); }
+async function loadLib(name) { for (const src of LIBS[name]) await loadScript(src); }
+async function readFile(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith(".pdf")) {
+    await loadLib("pdf");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdf[0];
+    const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const out = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const tc = await (await pdf.getPage(p)).getTextContent();
+      let line = "", lastY = null;
+      tc.items.forEach(it => { const y = it.transform[5]; if (lastY !== null && Math.abs(y - lastY) > 2) { out.push(line); line = ""; } line += it.str; lastY = y; });
+      out.push(line);
+    }
+    return out.join("\n");
+  }
+  if (name.endsWith(".docx")) { await loadLib("docx"); const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() }); return r.value; }
+  return await file.text();
+}
+async function takeFile(file) {
+  if (!file) return;
+  $("fileMsg").textContent = "Reading " + file.name + "…";
+  try {
+    const text = (await readFile(file)).trim();
+    if (!text) { $("fileMsg").textContent = "No text found in that file. If it's a scanned image, paste the text instead."; return; }
+    $("rawText").value = text; state.rawText = text; $("parseBtn").disabled = !state.sample;
+    $("fileMsg").textContent = `Read ${file.name}. ` + (state.sample ? "Now let Claude fill in the steps." : "Start from scratch and copy details in.");
+  } catch { $("fileMsg").textContent = "Couldn't read that file. Try a .docx or paste the text."; }
+}
+$("file").onchange = e => takeFile(e.target.files[0]);
+const drop = $("drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => takeFile(e.dataTransfer.files[0]));
+$("rawText").oninput = e => { state.rawText = e.target.value; $("parseBtn").disabled = !state.sample || !state.rawText.trim(); };
+
+const SAMPLE_ERR = { not_granted: "Claude isn't allowed on this page. You can still fill in the steps by hand.", rate_limited: "Too many requests at once. Wait a minute and try again.", invalid_json: "Claude's answer didn't come back in the right shape. Try again.", cancelled: "Stopped." };
+$("parseBtn").onclick = async () => {
+  const text = state.rawText.trim(); if (!text || !state.sample) return;
+  $("parseBtn").disabled = true; $("parseMsg").textContent = "Reading your resume… (about 20–60 seconds)";
+  const prompt = `Convert this resume text into JSON. Use only facts present in the text. Do not invent or embellish anything. Use "" for anything missing.
+Months must be 3-letter English abbreviations (Jan, Feb, …). Years are 4-digit strings. State is a 2-letter US code.
+Reply with only one JSON object of this shape:
+{"name":"","email":"","phone":"","city":"","state":"","links":"","summary":"",
+"education":[{"school":"","city":"","state":"","degree":"Bachelor of Science","major":"","minor":"","gradMonth":"","gradYear":"","gradStatus":"expected | inprogress | graduated | \"\"","gpa":"","honors":"","coursework":""}],
+"experience":[{"org":"","city":"","state":"","title":"","startMonth":"","startYear":"","endMonth":"","endYear":"","current":false,"bullets":[""]}],
+"activities":[{"org":"","city":"","state":"","title":"","startMonth":"","startYear":"","endMonth":"","endYear":"","current":false,"bullets":[""]}],
+"skillGroups":{"technical":"comma separated","certifications":"","languages":"","interests":""}}
+Put jobs and internships in "experience"; clubs, volunteering, sports and leadership in "activities". Keep each bullet's wording; just remove bullet symbols.
+
+RESUME TEXT:
+${text.slice(0, 20000)}`;
+  try {
+    const j = await state.sample.json(prompt);
+    state.resume = migrate(fromClaudeJson(j)); fillContact(); changed();
+    $("parseMsg").textContent = "Read it. Now polishing to a formal standard… (about 30–90 seconds)";
+    goStep("review");
+    const ok = await runPolish();
+    $("parseMsg").textContent = ok ? "Done. Your polished resume is on the Review step." : "Read it, but polishing didn't finish. Use “Polish with Claude” on the Review step to try again.";
+  } catch (e) { $("parseMsg").textContent = SAMPLE_ERR[e?.code] || "Something went wrong. Try again, or start from scratch."; }
+  finally { $("parseBtn").disabled = false; }
+};
+
+function fromClaudeJson(j) {
+  const r = emptyResume(); j = j && typeof j === "object" ? j : {};
+  const str = v => typeof v === "string" || typeof v === "number" ? String(v).trim() : "";
+  ["name","email","phone","city","state","links","summary"].forEach(k => { r[k] = str(j[k]); });
+  r.state = r.state.toUpperCase().slice(0, 2); r.phone = fmtPhone(r.phone); r.links = fmtLink(r.links); r.name = fmtName(r.name);
+  if (Array.isArray(j.education)) r.education = j.education.filter(x => x && typeof x === "object").map(x => {
+    const e = ENTRY_BLANK.education(); Object.keys(e).forEach(k => { e[k] = str(x[k]); });
+    e.gradMonth = toMonth(e.gradMonth); e.state = e.state.toUpperCase().slice(0, 2); if (!GRAD_STATUSES.includes(e.gradStatus)) e.gradStatus = ""; return e; });
+  ["experience", "activities"].forEach(k => { if (Array.isArray(j[k])) r[k] = j[k].filter(x => x && typeof x === "object").map(x => {
+    const e = ENTRY_BLANK[k](); Object.keys(e).forEach(f => { if (f !== "bullets" && f !== "current") e[f] = str(x[f]); });
+    e.current = x.current === true || x.current === "true"; e.startMonth = toMonth(e.startMonth); e.endMonth = toMonth(e.endMonth); e.state = e.state.toUpperCase().slice(0, 2);
+    e.bullets = Array.isArray(x.bullets) ? x.bullets.map(cleanBullet).filter(Boolean) : []; return e; }); });
+  const sg = j.skillGroups && typeof j.skillGroups === "object" ? j.skillGroups : {};
+  r.skillGroups = Object.fromEntries(SKILL_GROUPS.map(([k]) => [k, str(sg[k])]));
+  return r;
+}
+
+/* deterministic clean-up: capitalization, GPA format, newest roles first, de-duplicated skills */
+function formalize(r) {
+  const tl = s => (s && s === s.toLowerCase()) ? s.replace(/\b[a-z]+/g, (w, i) => (i > 0 && /^(of|and|the|in|for|at|on|to|a|an)$/.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)) : s;
+  r.education.forEach(e => {
+    ["school", "major", "minor", "city", "degree"].forEach(f => { e[f] = tl(e[f]); });
+    if (/^\d(\.\d{1,3})?$/.test((e.gpa || "").trim())) e.gpa = (+e.gpa).toFixed(2);
+    e.coursework = (e.coursework || "").split(",").map(s => tl(s.trim())).filter(Boolean).join(", ");
+  });
+  ["experience", "activities"].forEach(k => {
+    r[k].forEach(x => { ["org", "title", "city"].forEach(f => { x[f] = tl(x[f]); }); x.bullets = (x.bullets || []).map(cleanBullet).filter(Boolean); });
+    const key = x => x.current ? 1e6 : (+x.endYear || +x.startYear || 0) * 12 + Math.max(0, MONTHS.indexOf(x.endYear ? x.endMonth : x.startMonth));
+    r[k] = r[k].map((x, i) => [x, i]).sort((a, b) => key(b[0]) - key(a[0]) || a[1] - b[1]).map(p => p[0]);
+  });
+  SKILL_GROUPS.forEach(([k]) => { const seen = new Set(); r.skillGroups[k] = (r.skillGroups[k] || "").split(",").map(s => s.trim()).filter(s => s && !seen.has(s.toLowerCase()) && seen.add(s.toLowerCase())).join(", "); });
+  composeDerived(r); return r;
+}
+
+/* AI polish pass */
+let prePolish = null, polishNotes = [];
+function polishPrompt(r) {
+  const slim = { name: r.name, city: r.city, state: r.state, summary: r.summary, education: r.education, experience: r.experience, activities: r.activities, skillGroups: r.skillGroups };
+  return `You are a meticulous resume editor for undergraduate business students applying to competitive internships (banking, accounting, consulting, corporate). Edit this resume to a polished, formal, professional standard.
+
+Rules:
+1. Never invent facts: no new employers, titles, dates, numbers, tools, awards or results. Keep every real fact.
+2. Bullets: begin with a strong, specific action verb (avoid "Helped", "Worked", "Responsible for", "Assisted with" unless nothing stronger is accurate). Past tense for past roles; present tense for entries where "current" is true. No "I", "my" or "we". No trailing period. Formal business vocabulary; cut filler ("various", "many", "a lot of", "etc."). Lead with the action and end with the impact or scope. Aim for one line (about 90–150 characters).
+3. Where a real number would clearly strengthen a bullet and none is given, insert one placeholder, [#], [%] or [$], for the student to fill in. At most one per bullet, and only where natural.
+4. Keep 2–4 bullets per role. Do not drop facts; you may merge two bullets that say the same thing.
+5. Proper capitalization and official names (e.g. "University of Utah, David Eccles School of Business", "Bachelor of Science"). Job titles in Title Case.
+6. Relevant coursework: Title Case, at most the 5 most relevant courses. Honors: formal names.
+7. Skills: specific, professional, de-duplicated (e.g. "Microsoft Excel (PivotTables, XLOOKUP)"). Do not add skills that the original doesn't state or clearly imply.
+8. Summary: if present, make it one formal sentence; if empty, leave it empty.
+9. Keep exactly the same JSON shape and the same number of entries in each list, in the same order. Do not change dates, GPA or graduation status.
+
+Reply with only JSON: {"resume": <the edited resume>, "notes": ["up to 6 short, specific suggestions, e.g. 'Add how many clients you served at Zions Bank'"]}
+
+RESUME JSON:
+${JSON.stringify(slim)}`;
+}
+async function runPolish() {
+  if (!state.sample) return false;
+  const base = formalize(migrate(structuredClone(state.resume)));
+  $("polishBtn").disabled = true; $("polishMsg").textContent = "Polishing… (about 30–90 seconds)";
+  try {
+    const j = await state.sample.json(polishPrompt(base));
+    const r2 = fromClaudeJson(j && typeof j.resume === "object" ? j.resume : j);
+    ["email", "phone", "links"].forEach(k => { r2[k] = base[k]; });
+    if (!r2.name) r2.name = base.name;
+    ["education", "experience", "activities"].forEach(k => {
+      if (r2[k].length !== base[k].length) { r2[k] = structuredClone(base[k]); return; }
+      r2[k].forEach((x, i) => { const b = base[k][i]; ["startMonth", "startYear", "endMonth", "endYear", "current", "gradMonth", "gradYear", "gradStatus", "gpa"].forEach(f => { if (f in b) x[f] = b[f]; }); });
+    });
+    prePolish = base; polishNotes = Array.isArray(j?.notes) ? j.notes.filter(n => typeof n === "string").slice(0, 6) : [];
+    state.resume = formalize(migrate(r2)); fillContact(); changed();
+    $("polishMsg").textContent = "Polished. Review the changes below and fill in any [#].";
+    if (currentStepKey() === "review") renderReview();
+    renderPolishReport();
+    return true;
+  } catch (e) { $("polishMsg").textContent = SAMPLE_ERR[e?.code] || "Couldn't polish this time. Try again."; return false; }
+  finally { $("polishBtn").disabled = false; }
+}
+function renderPolishReport() {
+  const box = $("polishReport"); box.replaceChildren(); $("polishUndo").hidden = !prePolish;
+  if (!prePolish) return;
+  if (polishNotes.length) { const ul = el("ul"); ul.style.margin = "4px 0 4px 18px"; polishNotes.forEach(n => ul.appendChild(el("li", null, n))); box.append(el("b", null, "Suggestions for you"), ul); }
+  const changes = [];
+  ["experience", "activities"].forEach(k => (state.resume[k] || []).forEach((x, i) => {
+    const old = prePolish[k][i]; if (!old) return;
+    [["title", "Title"], ["org", "Organization"]].forEach(([f, label]) => { if ((old[f] || "") !== (x[f] || "")) changes.push({ where: `${x.org || old.org} · ${label}`, old: old[f], now: x[f], undo: () => { x[f] = old[f]; } }); });
+    const n = Math.max(old.bullets.length, x.bullets.length);
+    if (old.bullets.length !== x.bullets.length) { changes.push({ where: `${x.org} · bullets`, old: old.bullets.join(" / "), now: x.bullets.join(" / "), undo: () => { x.bullets = [...old.bullets]; } }); return; }
+    for (let b = 0; b < n; b++) if (old.bullets[b] !== x.bullets[b]) changes.push({ where: `${x.org || "Entry"} · bullet ${b + 1}`, old: old.bullets[b], now: x.bullets[b], undo: () => { x.bullets[b] = old.bullets[b]; } });
+  }));
+  (state.resume.education || []).forEach((e, i) => { const o = prePolish.education[i]; if (!o) return;
+    ["school", "degree", "major", "honors", "coursework"].forEach(f => { if ((o[f] || "") !== (e[f] || "")) changes.push({ where: `Education · ${f}`, old: o[f], now: e[f], undo: () => { e[f] = o[f]; } }); }); });
+  if (prePolish.skills !== state.resume.skills) changes.push({ where: "Skills", old: prePolish.skills.replace(/\n/g, " · "), now: state.resume.skills.replace(/\n/g, " · "), undo: () => { state.resume.skillGroups = structuredClone(prePolish.skillGroups); } });
+  box.appendChild(el("b", null, changes.length ? `${changes.length} edit${changes.length > 1 ? "s" : ""}. Keep the original for any you don't like.` : "No wording changes were needed."));
+  changes.forEach(c => {
+    const d = el("div", "change"); d.append(el("span", "where", c.where), el("span", "old", c.old || "(empty)"), el("span", "new", c.now || "(empty)"));
+    const k = el("button", "del", "Keep original"); k.type = "button"; k.onclick = () => { c.undo(); changed(); renderPolishReport(); renderReview(); };
+    d.appendChild(k); box.appendChild(d);
+  });
+}
+$("polishBtn").onclick = () => runPolish();
+$("polishUndo").onclick = () => { if (!prePolish) return; state.resume = prePolish; prePolish = null; polishNotes = []; fillContact(); changed(); renderReview(); renderPolishReport(); $("polishMsg").textContent = "Polish undone."; };
+
+/* PDF generation: classic one-page business-school layout */
+async function resumeDoc(r, k = 1) {
+  await loadLib("jspdf");
+  const M = model(r);
+  const doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+  const L = 50, W = 612 - 2 * L, FS = 10.5 * k, LH = 12.6 * k; let y = 54;
+  const clean = s => String(s || "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  const need = h => { if (y + h > 750) { doc.addPage(); y = 54; } };
+  const font = (style = "normal", size = FS) => { doc.setFont("times", style); doc.setFontSize(size); };
+  const para = (s, style = "normal", x = L, w = W) => { font(style); doc.splitTextToSize(clean(s), w).forEach(l => { need(LH); doc.text(l, x, y); y += LH; }); };
+  const two = (l, r, style) => { need(LH); font(style); const rw = r ? doc.getTextWidth(clean(r)) + 10 : 0; doc.text(doc.splitTextToSize(clean(l), W - rw)[0] || "", L, y); font("normal"); if (r) doc.text(clean(r), L + W, y, { align: "right" }); y += LH; };
+  const sec = t => { y += 5 * k; need(LH * 3); font("bold", FS); doc.text(t.toUpperCase(), L, y); y += 3; doc.setLineWidth(.6); doc.line(L, y, L + W, y); y += LH; };
+  font("bold", 16); doc.text(clean(M.name).toUpperCase(), 306, y, { align: "center" }); y += 15;
+  font("normal", 10 * k); doc.text(clean(M.contact.join("  |  ")), 306, y, { align: "center" }); y += LH;
+  if (M.summary) { y += 3; para(M.summary); }
+  if (M.education.length) { sec("Education"); M.education.forEach(e => { two(e.left, e.right, "bold"); if (e.l2 || e.r2) two(e.l2, e.r2, "italic"); e.extra.forEach(x => para(x)); y += 3; }); }
+  M.sections.forEach(s => {
+    sec(s.title);
+    s.items.forEach(x => {
+      two(x.left, x.right, "bold"); if (x.l2 || x.r2) two(x.l2, x.r2, "italic");
+      x.bullets.forEach(b => { font(); doc.splitTextToSize(clean(b), W - 14).forEach((ln, i) => { need(LH); if (i === 0) doc.text("•", L + 3, y); doc.text(ln, L + 14, y); y += LH; }); });
+      y += 3;
+    });
+  });
+  if (M.skills.length) {
+    sec("Skills & Interests");
+    M.skills.forEach(([lab, txt]) => {
+      need(LH); let x = L;
+      if (lab) { font("bold"); doc.text(clean(lab) + ": ", L, y); x = L + doc.getTextWidth(clean(lab) + ": "); }
+      font(); const lines = doc.splitTextToSize(clean(txt), L + W - x);
+      lines.forEach((ln, i) => { if (i) need(LH); doc.text(ln, i ? L : x, y); y += LH; });
+    });
+  }
+  return doc;
+}
+async function fitDoc(r) {
+  let d;
+  for (const k of [1, 0.96, 0.92, 0.88]) { d = await resumeDoc(r, k); d.fitScale = k; if (d.getNumberOfPages() === 1) return d; }
+  return d;
+}
+async function resumePdf(r) { return (await fitDoc(r)).output("blob"); }
+async function letterPdf(name, body) {
+  await loadLib("jspdf");
+  const doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+  doc.setFont("times", "normal"); doc.setFontSize(11);
+  const lines = doc.splitTextToSize(String(body).replace(/[“”]/g, '"').replace(/[‘’]/g, "'"), 512);
+  let y = 72; lines.forEach(l => { if (y > 730) { doc.addPage(); y = 72; } doc.text(l, 50, y); y += 15; });
+  return doc.output("blob");
+}
+function fileSlug(s) { return String(s || "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "file"; }
+async function save(filename, blob, msgEl) {
+  if (!state.downloads) { msgEl.textContent = "Downloads aren't available in this view."; return; }
+  try { await state.downloads.save({ filename, data: blob }); msgEl.textContent = "Saved " + filename; }
+  catch (e) { msgEl.textContent = e?.code === "declined" ? "" : "Couldn't save the file."; }
+}
+$("dlResume").onclick = async () => { if (!hasResume(state.resume)) { $("dlMsg").textContent = "Add your details first."; return; } await save(fileSlug(state.resume.name) + "_Resume.pdf", await resumePdf(state.resume), $("dlMsg")); };
+
+/* ---------- apply kit ---------- */
+let kitCtl = null;
+function tailored() {
+  const k = state.kit, r = structuredClone(state.resume);
+  if (!k) return r;
+  if (k.summary) r.summary = k.summary;
+  if (k.skills) r.skills = k.skills;
+  (k.experience || []).forEach(x => { if (r.experience[x.index] && Array.isArray(x.bullets) && x.bullets.length) r.experience[x.index].bullets = x.bullets; });
+  (k.activities || []).forEach(x => { if (r.activities[x.index] && Array.isArray(x.bullets) && x.bullets.length) r.activities[x.index].bullets = x.bullets; });
+  return r;
+}
+async function openKit(o) {
+  state.kitOpp = o; state.kit = null;
+  $("kitTitle").textContent = o.company; $("kitProg").textContent = o.program;
+  const ready = hasResume(state.resume);
+  $("kitNoResume").hidden = ready; $("kitSteps").hidden = !ready;
+  $("kitOut").hidden = true; $("tailorMsg").textContent = ""; $("applyMsg").textContent = ""; $("kitDlMsg").textContent = "";
+  $("tailorBtn").disabled = !state.sample; $("tailorBtn").hidden = false;
+  if (!state.sample) $("tailorMsg").textContent = "Claude isn't available here. You can still download your base resume from My resume.";
+  $("step1").classList.remove("done"); $("step2").classList.toggle("done", ["applied","interviewing","offer"].includes(state.apps[o.id]?.status));
+  const site = safeUrl(o.link) || ("https://www.google.com/search?q=" + encodeURIComponent(o.company + " internship Utah"));
+  $("applyGo").href = site;
+  $("kit").hidden = false; $("kitClose").focus();
+  try {
+    const snap = await state.db.doc("data/users/" + state.uid + "/kit-" + o.id).get();
+    if (snap.exists && state.kitOpp === o) { state.kit = snap.data(); showKit(); $("tailorMsg").textContent = "Loaded the kit you made earlier. Tailor again to redo it."; }
+  } catch {}
+}
+function showKit() { $("kitOut").hidden = false; $("coverText").value = state.kit.coverLetter || ""; $("step1").classList.add("done"); $("tailorBtn").textContent = "Tailor again"; }
+function closeKit() { kitCtl?.abort(); $("kit").hidden = true; state.kitOpp = null; }
+$("kitClose").onclick = closeKit;
+$("kitToResume").onclick = () => closeKit();
+$("kit").addEventListener("click", e => { if (e.target === $("kit")) closeKit(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("kit").hidden) closeKit(); });
+$("tailorStop").onclick = () => kitCtl?.abort();
+$("tailorBtn").onclick = async () => {
+  const o = state.kitOpp; if (!o || !state.sample) return;
+  kitCtl = new AbortController();
+  $("tailorBtn").disabled = true; $("tailorStop").hidden = false; $("tailorMsg").textContent = "Thinking… (usually 20–60 seconds)";
+  const r = state.resume;
+  const prompt = `You are helping a University of Utah business student apply for an internship.
+
+INTERNSHIP
+Company: ${o.company}
+Program: ${o.program}
+Location: ${o.location || ""}
+Areas: ${(o.areas || []).join(", ")}
+Notes: ${o.notes || ""}
+
+STUDENT RESUME (JSON)
+${JSON.stringify(r)}
+
+Tasks:
+1. Write a 1–2 sentence summary aimed at this internship.
+2. For each experience and activity entry, rewrite its bullets to emphasize what's relevant to this role. Keep the same facts. Start each with a strong verb. Keep 2–4 bullets per entry.
+3. Return the skills text with the most relevant items first within each line. Keep the same "Label: items" lines separated by \\n. Do not add skills.
+4. Write a cover letter under 250 words addressed to the ${o.company} recruiting team. Mention the University of Utah and the student's real experience. Put anything the student must fill in (like a specific team name or a referral) in [square brackets]. Sign it with the student's name.
+
+Rules: never invent jobs, numbers, tools, awards or skills that aren't in the resume. If a bullet has no number, don't add one.
+
+Reply with only this JSON:
+{"summary":"","experience":[{"index":0,"bullets":[""]}],"activities":[{"index":0,"bullets":[""]}],"skills":"","coverLetter":""}`;
+  try {
+    const j = await state.sample.json(prompt, { signal: kitCtl.signal });
+    if (state.kitOpp !== o) return;
+    state.kit = {
+      summary: typeof j.summary === "string" ? j.summary : "",
+      skills: typeof j.skills === "string" ? j.skills : "",
+      experience: Array.isArray(j.experience) ? j.experience : [],
+      activities: Array.isArray(j.activities) ? j.activities : [],
+      coverLetter: typeof j.coverLetter === "string" ? j.coverLetter : "",
+      createdAt: new Date().toISOString(),
+    };
+    showKit(); $("tailorMsg").textContent = "Ready. Read it over and edit before you send it.";
+    writeDoc("data/users/" + state.uid + "/kit-" + o.id, state.kit).catch(() => {});
+    if (!state.apps[o.id]) setApp(o.id, { status: "saved", savedAt: today() });
+  } catch (e) { $("tailorMsg").textContent = SAMPLE_ERR[e?.code] || "Something went wrong. Try again."; }
+  finally { $("tailorBtn").disabled = false; $("tailorStop").hidden = true; }
+};
+let coverTimer = null;
+$("coverText").oninput = () => {
+  if (!state.kit || !state.kitOpp) return; state.kit.coverLetter = $("coverText").value;
+  const path = "data/users/" + state.uid + "/kit-" + state.kitOpp.id, body = { ...state.kit };
+  clearTimeout(coverTimer); coverTimer = setTimeout(() => writeDoc(path, body).catch(() => {}), 900);
+};
+$("dlTailored").onclick = async () => { const o = state.kitOpp; await save(`${fileSlug(state.resume.name)}_Resume_${fileSlug(o.company)}.pdf`, await resumePdf(tailored()), $("kitDlMsg")); };
+$("dlCover").onclick = async () => { const o = state.kitOpp; await save(`${fileSlug(state.resume.name)}_Cover_Letter_${fileSlug(o.company)}.pdf`, await letterPdf(state.resume.name, $("coverText").value), $("kitDlMsg")); };
+$("copyCover").onclick = async () => {
+  try { await navigator.clipboard.writeText($("coverText").value); $("kitDlMsg").textContent = "Copied"; }
+  catch { $("coverText").select(); $("kitDlMsg").textContent = "Press Ctrl/Cmd+C to copy"; }
+};
+$("applyGo").addEventListener("click", () => {
+  const o = state.kitOpp; if (!o) return;
+  const cur = state.apps[o.id];
+  if (!["applied","interviewing","offer"].includes(cur?.status)) setApp(o.id, { status: "applied", appliedAt: today() });
+  $("step2").classList.add("done"); $("applyMsg").textContent = "Logged as applied on " + fmtDate(today()) + ". Follow up around " + fmtDate(addDays(today(), FOLLOW_DAYS)) + ".";
+});
+
+/* ---------- applications ---------- */
+function renderApps() {
+  const pipe = $("pipeline"); pipe.replaceChildren();
+  const ids = Object.keys(state.apps);
+  const byStatus = s => ids.filter(id => state.apps[id].status === s).length;
+  const due = ids.filter(id => { const a = state.apps[id]; return a.status === "applied" && a.appliedAt && addDays(a.appliedAt, FOLLOW_DAYS) <= today(); }).length;
+  [["Saved", byStatus("saved")], ["Applied", byStatus("applied")], ["Interviewing", byStatus("interviewing")], ["Offers", byStatus("offer")], ["Follow-ups due", due]].forEach(([l, n]) => {
+    const d = el("div"); d.append(el("b", null, String(n)), el("span", null, l)); pipe.appendChild(d);
+  });
+  const box = $("appsTable");
+  if (!state.uid) { box.replaceChildren(el("div", "notice", "Sign in to claude.ai to track your applications.")); return; }
+  if (!ids.length) { box.replaceChildren(el("div", "empty", "No applications yet. Open Internships, then use Save or Apply kit on any listing to start tracking it.")); return; }
+  const oppById = Object.fromEntries(state.opps.map(o => [o.id, o]));
+  const order = { interviewing: 0, offer: 1, applied: 2, saved: 3, pass: 4 };
+  ids.sort((a, b) => (order[state.apps[a].status] ?? 9) - (order[state.apps[b].status] ?? 9) || (state.apps[b].appliedAt || "").localeCompare(state.apps[a].appliedAt || ""));
+  const wrap = el("div", "tablewrap"); const t = el("table");
+  const thead = el("thead"); const hr = el("tr"); ["Company", "Status", "Applied", "Follow up", "Notes", ""].forEach(h => hr.appendChild(el("th", null, h))); thead.appendChild(hr); t.appendChild(thead);
+  const tb = el("tbody");
+  ids.forEach(id => {
+    const a = state.apps[id], o = oppById[id] || { id, company: "Removed listing", program: "" };
+    const tr = el("tr");
+    const c1 = el("td"); c1.append(el("div", "co", o.company), el("div", "sub", o.program)); tr.appendChild(c1);
+    const c2 = el("td"); const sel = el("select"); sel.id = "st-" + id; sel.setAttribute("aria-label", "Status for " + o.company);
+    STATUSES.forEach(([v, l]) => { const op = el("option", null, l); op.value = v; sel.appendChild(op); }); sel.value = a.status;
+    sel.onchange = () => setApp(id, { status: sel.value, ...(sel.value === "applied" && !a.appliedAt ? { appliedAt: today() } : {}) });
+    c2.appendChild(sel); tr.appendChild(c2);
+    const c3 = el("td"); const di = el("input"); di.type = "date"; di.id = "ad-" + id; di.value = a.appliedAt || ""; di.setAttribute("aria-label", "Date applied");
+    di.onchange = () => setApp(id, { appliedAt: di.value }); c3.appendChild(di); tr.appendChild(c3);
+    const c4 = el("td"); if (a.appliedAt && a.status === "applied") { const f = addDays(a.appliedAt, FOLLOW_DAYS); c4.appendChild(f <= today() ? el("span", "pill s-due", "Due " + fmtDate(f)) : el("span", "sub", fmtDate(f))); } tr.appendChild(c4);
+    const c5 = el("td"); const ni = el("input"); ni.type = "text"; ni.id = "nt-" + id; ni.value = a.notes || ""; ni.placeholder = "Recruiter, next step…"; ni.setAttribute("aria-label", "Notes for " + o.company);
+    ni.onchange = () => setApp(id, { notes: ni.value }); c5.appendChild(ni); tr.appendChild(c5);
+    const c6 = el("td"); if (oppById[id]) { const k = el("button", "btn ghost small", "Kit"); k.type = "button"; k.onclick = () => openKit(oppById[id]); c6.appendChild(k); } tr.appendChild(c6);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); wrap.appendChild(t); box.replaceChildren(wrap);
+}
+$("csvBtn").onclick = () => {
+  const oppById = Object.fromEntries(state.opps.map(o => [o.id, o]));
+  const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [["Company", "Program", "Status", "Applied", "Follow up", "Notes", "Link"]];
+  Object.entries(state.apps).forEach(([id, a]) => { const o = oppById[id] || {}; rows.push([o.company, o.program, STATUS_LABEL[a.status], a.appliedAt, a.appliedAt ? addDays(a.appliedAt, FOLLOW_DAYS) : "", a.notes, o.link]); });
+  save("my_internship_applications.csv", rows.map(r => r.map(esc).join(",")).join("\n"), $("appsMsg"));
+};
+
+function renderAll() { renderList(); if (!$("v-applications").hidden) renderApps(); }
+
+/* ---------- boot ---------- */
+route(); renderList();
+(async () => {
+  const use = n => window.claude?.use?.(n) ?? null;
+  const [db, user, sample, downloads] = await Promise.all([use("db"), use("user"), use("sample"), use("downloads")]);
+  state.sample = sample; state.downloads = downloads;
+  if (!db) {
+    // Outside claude.ai (e.g. GitHub Pages): browse read-only from the bundled data file.
+    try {
+      const res = await fetch("data/opportunities.json");
+      if (!res.ok) throw new Error(res.status);
+      state.opps = (await res.json()).sort((a, b) => a.company.localeCompare(b.company));
+    } catch { state.failed = true; }
+    state.loaded = true; renderList(); renderResumeView(); return;
+  }
+  state.db = db;
+  try { state.canEdit = !!(await user?.canEdit?.()); } catch {}
+  $("addBox").hidden = !state.canEdit;
+  db.collection("opportunities").orderBy("company").onSnapshot(snap => {
+    state.opps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    state.loaded = true; renderAll();
+  }, () => { state.failed = true; renderList(); });
+  let uid = null; try { uid = await user?.id?.(); } catch {}
+  if (uid) {
+    try {
+      const [t, r] = await Promise.all([db.doc("data/users/" + uid + "/tracker").get(), db.doc("data/users/" + uid + "/resume").get()]);
+      const td = t.exists ? t.data() : {};
+      if (td.apps) state.apps = structuredClone(td.apps);
+      else if (td.statuses) Object.entries(td.statuses).forEach(([id, s]) => { state.apps[id] = { status: s }; });
+      if (r.exists) { const rd = structuredClone(r.data()); delete rd.updatedAt; state.resume = migrate(rd); }
+      state.uid = uid; $("mineToggle").hidden = false; $("st-mine-wrap").hidden = false;
+    } catch {}
+  }
+  renderAll(); route();
+})();
+</script>
+
+</body></html>
